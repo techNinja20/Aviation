@@ -22,7 +22,7 @@ const createUser = async (req, res, next) => {
 
     const createUser = await User.create(userDetails)
 
-    res.status(200).json({
+    res.status(201).json({
       message: "account created",
     })
   } catch (error) {
@@ -32,19 +32,23 @@ const createUser = async (req, res, next) => {
 }
 
 const getUser = async (req, res, next) => {
-    
-    try {
+  const { user_id } = req.params
 
-        const getUser = User.findOne
+  try {
+    const getUser = await User.findOne({ where: { userId: user_id } })
 
-        
-    } catch (error) {
-        
-    }
+    console.log("getUser:", getUser)
 
-
+    res.status(200).json({
+      message: "account fetched",
+      data: getUser,
+    })
+  } catch (error) {
+    next(error)
+  }
 }
 
 module.exports = {
   createUser,
+  getUser,
 }
