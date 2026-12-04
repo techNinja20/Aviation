@@ -34,6 +34,11 @@ module.exports = {
         allowNull: false,
         type: Sequelize.DATE,
       },
+      isVerified: {
+        type: Sequelize.BOOLEAN,
+        allowNull: false,
+        defaultValue: 0,
+      },
       updatedAt: {
         allowNull: false,
         type: Sequelize.DATE,
